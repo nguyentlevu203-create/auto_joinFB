@@ -1,0 +1,74 @@
+// ---------- 3. FILE: public/index.html ----------
+
+/*
+Create folder: public
+Put file index.html inside
+*/
+
+/* HTML BELOW */
+
+
+/*
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FB Group Tool</title>
+</head>
+<body>
+
+<h2>Facebook Group Crawler</h2>
+
+<textarea id="keywords" rows="5" cols="50">mỹ phẩm,sữa tắm,dầu gội</textarea>
+<br><br>
+<button onclick="crawl()">Start Crawl</button>
+<button onclick="loadData()">Load Data</button>
+
+<h3>Results</h3>
+<table border="1" id="table">
+<tr><th>Keyword</th><th>Name</th><th>Link</th><th>Open</th></tr>
+</table>
+
+<script>
+
+async function crawl() {
+  const keywords = document.getElementById("keywords").value.split(",");
+
+  await fetch("/crawl", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ keywords })
+  });
+
+  alert("Done crawl");
+}
+
+async function loadData() {
+  const res = await fetch("/data");
+  const data = await res.json();
+
+  const table = document.getElementById("table");
+  table.innerHTML = "<tr><th>Keyword</th><th>Name</th><th>Link</th><th>Open</th></tr>";
+
+  data.forEach(g => {
+    const row = `
+      <tr>
+        <td>${g.keyword}</td>
+        <td>${g.group_name}</td>
+        <td>${g.group_link}</td>
+        <td><a href="${g.group_link}" target="_blank">Open</a></td>
+      </tr>
+    `;
+    table.innerHTML += row;
+  });
+}
+
+</script>
+
+</body>
+</html>
+*/
+
+
+// =========================
+// DONE
+// =========================
